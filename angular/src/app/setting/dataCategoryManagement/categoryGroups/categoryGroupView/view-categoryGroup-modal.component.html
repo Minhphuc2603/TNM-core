@@ -1,0 +1,45 @@
+﻿<div
+    bsModal
+    #createOrEditModal="bs-modal"
+    class="modal fade"
+    tabindex="-1"
+    role="dialog"
+    aria-labelledby="createOrEditModal"
+    aria-hidden="true"
+    [config]="{ backdrop: 'static' }"
+>
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    <span>{{ l('ViewSubsystemUsage')}}</span>
+                </h4>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    (click)="close()"
+                    aria-label="Close"
+                    [disabled]="saving"
+                ></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <h5>{{ l('DataClassifiedBySubsystems')}}</h5>
+                </div>
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        <p-listbox [options]="listSubsystem" [(ngModel)]="subsystemSelected"  optionLabel="nameTranslate" multiple="true"  checkbox="true" disabled="true"
+                        [style]="{'width':'100%', 'margin-top': '20px'}"
+                        ></p-listbox>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary blue" (click)="close()">
+                    {{ l('Close') }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,118 @@
+<div class="custom-page">
+    <div class="page-header">
+        <h5>{{'RoleInformation' | localize}}</h5>
+    </div>
+    <div class="content d-flex flex-column flex-column-fluid">
+        <!-- <sub-header [title]="'RoleInformation' | localize">
+            <div role="actions">
+                <button (click)="createRole()" *ngIf="'Pages.Settings.Roles.Create' | permission"
+                    class="btn btn-primary float-end">
+                    <i class="fa fa-plus"></i>
+                    {{ 'CreateNewRole' | localize }}
+                </button>
+            </div>
+        </sub-header> -->
+
+        <div [class]="containerClass">
+            <div class="card card-custom">
+                <div class="card-body">
+                    <!-- <div class="form">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="mb-5">
+                                    <permission-tree-modal
+                                        #permissionFilterTreeModal
+                                        (onModalclose)="getRoles()"
+                                    ></permission-tree-modal>
+                                </div>
+                            </div>
+                            <div class="col-6 text-end">
+                                <button name="RefreshButton" class="btn btn-primary float-end" (click)="getRoles()">
+                                    <i class="la la-refresh"></i>
+                                    {{ 'Refresh' | localize }}
+                                </button>
+                            </div>
+                        </div>
+                    </div> -->
+                    <div class="row title-table">
+                        <div class="col-6">
+                            <div class="mb-5">
+                                <h6 class="title-list">{{'RoleList' | localize}}</h6>
+                            </div>
+                        </div>
+                        <div class="col-6 text-end">
+                            <button (click)="createRole()" *ngIf="'Pages.Settings.Roles.Create' | permission"
+                                class="btn btn-primary float-end btn-create">
+                                {{ 'CreateNewRole' | localize }}
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row align-items-center">
+                        <!--<Primeng-TurboTable-Start>-->
+                        <div class="col primeng-datatable-container" [busyIf]="primengTableHelper.isLoading">
+                            <p-table #dataTable [columns]="colHeader" (onLazyLoad)="getRoles()"
+                                [value]="primengTableHelper.records"
+                                rows="{{ primengTableHelper.defaultRecordsCountPerPage }}" [paginator]="false"
+                                [lazy]="true" [responsive]="primengTableHelper.isResponsive" class="custom-table">
+                                <ng-template pTemplate="header" let-columns>
+                                    <tr>
+                                        <!-- <th>{{ 'RoleName' | localize }}</th>
+                                        <th>{{ 'RoleDescription' | localize }}</th>
+                                        <th>{{ 'Using' | localize }}</th>
+                                        <th style="width: 130px" [hidden]="
+                                                !(
+                                                    [
+                                                        'Pages.Settings.Roles.Edit',
+                                                        'Pages.Settings.Roles.Delete'
+                                                    ] | permissionAny
+                                                )
+                                            ">
+                                            {{ 'Actions' | localize }}
+                                        </th> -->
+                                        <th *ngFor="let col of columns" pResizableColumn
+                                            [ngStyle]="{'text-align': col.textAlign, 'width': col.colWith}">
+                                            {{col.header}}
+                                        </th>
+                                    </tr>
+                                </ng-template>
+
+                                <ng-template pTemplate="body" let-columns="columns" let-record="$implicit">
+                                    <tr>
+                                        <td *ngFor="let col of columns" [ngSwitch]="col.field"
+                                            [ngStyle]="{'text-align': col.textAlign, 'width': col.colWith}">
+                                            <span class="p-column-title">{{col.header}}</span>
+                                            <span *ngSwitchCase="'displayName'">
+                                                <a *ngIf="'Pages.Settings.Roles.Edit' | permission" class="text-purple"
+                                                    href="javascript:;" (click)="createOrEditRoleModal.show(record.id)">
+                                                    {{ record.displayName }}
+                                                </a>
+                                                <a *ngIf="!('Pages.Settings.Roles.Edit' | permission)"
+                                                    class="name-link" href="javascript:;">
+                                                    {{ record.displayName }}
+                                                </a>
+                                            </span>
+                                            <span *ngSwitchCase="'action'">
+                                                <a class="link" href="javascript:;" (click)="goToDetail(record.id)">
+                                                    {{ 'ViewList' | localize }}
+                                                </a>
+                                            </span>
+                                            <span *ngSwitchDefault>{{record[col.field]}}</span>
+                                        </td>
+                                    </tr>
+                                </ng-template>
+                            </p-table>
+                            <div class="primeng-no-data" *ngIf="primengTableHelper.totalRecordsCount == 0">
+                                {{ 'NoData' | localize }}
+                            </div>
+                            <div class="ui-table-footer"></div>
+                        </div>
+                        <!--<Primeng-TurboTable-End>-->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <createOrEditRoleModal #createOrEditRoleModal (modalSave)="getRoles()"></createOrEditRoleModal>
+        <entityTypeHistoryModal #entityTypeHistoryModal></entityTypeHistoryModal>
+    </div>
+</div>

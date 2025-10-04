@@ -1,0 +1,171 @@
+<div class="kt-portlet kt-portlet--mobile">
+        <div class="kt-portlet__head d-flex justify-content-between align-items-center">
+            <div class="kt-portlet__head-label">
+                <h3 class="kt-portlet__head-title">
+                    Danh sách sản phẩm
+                </h3>
+            </div>
+            <div class="kt-portlet__head-toolbar">
+                <div class="kt-portlet__head-wrapper">
+                    <div class="kt-portlet__head-actions">
+                        <button class="btn btn-primary" (click)="createProduct()">
+                            <i class="fa fa-plus"></i>
+                            Thêm sản phẩm mới
+                        </button>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="kt-portlet__body kt-portlet__body--fit p-4">
+        <div class="kt-form kt-form--label-right">
+          <div class="row g-3 align-items-center">
+
+            <!-- Ô tìm kiếm chung -->
+            <div class="col-md-4">
+              <div class="input-group">
+                <span class="input-group-text"><i class="la la-search"></i></span>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Tìm kiếm chung..."
+                  [(ngModel)]="filterText"
+                />
+              </div>
+            </div>
+
+            <!-- Ô tìm theo tên -->
+            <div class="col-md-4">
+              <div class="input-group">
+                <span class="input-group-text"><i class="la la-tag"></i></span>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Tên sản phẩm"
+                  [(ngModel)]="nameFilter"
+                />
+              </div>
+            </div>
+
+            <!-- Ô tìm theo mã -->
+            <div class="col-md-4">
+              <div class="input-group">
+                <span class="input-group-text"><i class="la la-barcode"></i></span>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Mã sản phẩm"
+                  [(ngModel)]="codeFilter"
+                />
+              </div>
+            </div>
+            <div class="col-md-3">
+                <button class="btn btn-primary me-2" (click)="getProducts()">
+                    <i class="la la-search"></i> Tìm kiếm
+                </button>
+                <button class="btn btn-secondary" (click)="clearFilters()">
+                    <i class="la la-refresh"></i> Xóa bộ lọc
+                </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+
+    <!-- Data Table -->
+    <div class="kt-portlet__body">
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th style="width: 50px">
+                            <input type="checkbox" class="form-control">
+                        </th>
+                        <th>Tên sản phẩm</th>
+                        <th>Mã sản phẩm</th>
+                        <th>Giá</th>
+                        <th>Tồn kho</th>
+                        <th>Danh mục</th>
+                        <th>Trạng thái</th>
+                        <th>Đơn vị</th>
+                        <th style="width: 150px">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let product of products">
+                        <td>
+                            <input type="checkbox" class="form-control">
+                        </td>
+                        <td>
+                            <span class="kt-badge kt-badge--inline kt-badge--pill"
+                                  [ngClass]="{'kt-badge--success': product.status === 1, 'kt-badge--danger': product.status === 0}">
+                                {{ product.name }}
+                            </span>
+                        </td>
+                        <td>{{ product.code }}</td>
+                        <td>
+                            <span class="kt-font-bold kt-font-primary">
+                                {{ product.price | number:'1.0-0' }} VND
+                            </span>
+                        </td>
+                        <td>
+                            <span class="kt-badge kt-badge--inline kt-badge--pill"
+                                  [ngClass]="{'kt-badge--warning': product.stock < 10, 'kt-badge--success': product.stock >= 10}">
+                                {{ product.stock }}
+                            </span>
+                        </td>
+                        <td>{{ product.categoryName }}</td>
+                        <td>
+                            <span class="kt-badge kt-badge--inline kt-badge--pill"
+                                  [ngClass]="{'kt-badge--success': product.status === 1, 'kt-badge--danger': product.status === 0}">
+                                {{ product.statusText }}
+                            </span>
+                        </td>
+                        <td>{{ product.unit }}</td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-sm btn-clean btn-icon btn-icon-md"
+                                        (click)="viewProduct(product)"
+                                        title="Xem">
+                                    <i class="la la-eye"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-clean btn-icon btn-icon-md"
+                                        (click)="editProduct(product)"
+                                        title="Sửa">
+                                    <i class="la la-edit"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-clean btn-icon btn-icon-md"
+                                        (click)="deleteProduct(product)"
+                                        title="Xóa">
+                                    <i class="la la-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr *ngIf="products.length === 0">
+                        <td colspan="9" class="text-center">
+                            <div class="kt-datatable__empty-state">
+                                <div class="kt-datatable__empty-state-icon">
+                                    <i class="la la-search"></i>
+                                </div>
+                                <div class="kt-datatable__empty-state-text">
+                                    Không có dữ liệu
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="d-flex justify-content-end mt-3">
+            <p-paginator
+                [rows]="rows"
+                [totalRecords]="totalRecords || 0"
+                [rowsPerPageOptions]="[5,10,20,50]"
+                (onPageChange)="onPageChange($event)">
+            </p-paginator>
+        </div>
+    </div>
+</div>

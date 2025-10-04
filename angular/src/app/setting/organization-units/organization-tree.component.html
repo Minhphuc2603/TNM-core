@@ -1,0 +1,125 @@
+<div class="card card-custom gutter-b">
+    <div class="card-header align-items-center border-0">
+        <h3 class="card-title align-items-start flex-column">
+            <span class="font-weight-bold text-purple">
+                {{ 'OrganizationUnitsManager' | localize }}
+            </span>
+        </h3>
+        <div class="card-toolbar">
+            <button *ngIf="'Pages.Settings.OrganizationUnits.ManageOrganizationTree' | permission"
+                (click)="addUnit()" class="btn btn-primary">
+                {{ 'CreateNewRole' | localize }}
+            </button>
+        </div>
+    </div>
+    <div class="card-body">
+        <p-organizationChart [value]="treeData" selectionMode="single" [(selection)]="selectedOu"
+            (onNodeSelect)="nodeSelect($event)"></p-organizationChart>
+    </div>
+</div>
+<ng-container  *ngIf="selectedOu">
+    <div class="card card-custom gutter-b mt-5">
+        <form #editForm="ngForm" novalidate (ngSubmit)="updateUnit()">
+            <div class="card-header align-items-center border-0">
+                <h3 class="card-title align-items-start flex-column">
+                    <span class="font-weight-bold text-purple">
+                        {{ 'UnitInfor' | localize }} {{selectedOu.data.displayName}}
+                    </span>
+                </h3>
+                <div class="card-toolbar">
+                    <button *ngIf="'Pages.Settings.OrganizationUnits.ManageOrganizationTree' | permission" type="submit" class="btn btn-violet w-120px" [disabled]="!editForm.form.valid"
+                        [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')">
+                        <span>{{ 'Save' | localize }}</span>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body pt-0">
+                <div class="row">
+                    <div class="col-6">
+                        <p>{{'DirectlyUnder' | localize}}: <strong>{{textDirectlyUnder}}</strong></p>
+                        <div class="mb-5 form-md-line-input form-md-floating-label no-hint">
+                            <label class="form-label" for="OrganizationUnitDisplayName">{{ 'UnitName' | localize }} <span
+                                    class="text-required">*</span></label>
+                            <input id="OrganizationUnitDisplayName" #organizationUnitDisplayName="ngModel" class="form-control"
+                                type="text" name="displayName" [ngClass]="{ edited: organizationUnit.displayName }"
+                                [(ngModel)]="organizationUnit.displayName" required maxlength="128" />
+                            <validation-messages [formCtrl]="organizationUnitDisplayName"></validation-messages>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="mb-5 form-md-line-input form-md-floating-label no-hint">
+                                    <label class="form-label" for="OrganizationUnitDisplayName">{{ 'UnitCode' | localize
+                                        }}</label>
+                                    <input id="OrganizationUnitUnitCode" #organizationUnitUnitCode="ngModel"
+                                        class="form-control" type="text" name="unitCode"
+                                        [ngClass]="{ edited: organizationUnit.unitCode }"
+                                        [(ngModel)]="organizationUnit.unitCode" maxlength="128" />
+                                    <validation-messages [formCtrl]="organizationUnitUnitCode"></validation-messages>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="mb-5 form-md-line-input form-md-floating-label no-hint">
+                                    <label class="form-label" for="OrganizationUnitDisplayName">{{ 'PhoneNumber' | localize
+                                        }}</label>
+                                    <input id="OrganizationUnitPhone" #organizationUnitPhone="ngModel" class="form-control"
+                                        type="text" name="phone" [ngClass]="{ edited: organizationUnit.phone }"
+                                        [(ngModel)]="organizationUnit.phone" maxlength="128" />
+                                    <validation-messages [formCtrl]="organizationUnitPhone"></validation-messages>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-5 form-md-line-input form-md-floating-label no-hint">
+                            <label class="form-label" for="OrganizationUnitDisplayName">{{ 'Address' | localize }}</label>
+                            <input id="OrganizationUnitAddress" #organizationUnitAddress="ngModel" class="form-control"
+                                type="text" name="address" [ngClass]="{ edited: organizationUnit.address}"
+                                [(ngModel)]="organizationUnit.address" maxlength="128" />
+                            <validation-messages [formCtrl]="organizationUnitAddress"></validation-messages>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <p>{{'EmployeeList' | localize}} <strong>{{selectedOu.data.displayName}}</strong></p>
+                        <organization-unit-members [_organizationUnit]="organizationUnit"></organization-unit-members>
+                    </div>
+                </div>
+                
+            </div>
+        </form>
+    </div>
+    <div class="card card-custom gutter-b mt-5">
+        <div class="card-header align-items-center border-0">
+            <h3 class="card-title align-items-start flex-column">
+                <span class="font-weight-bold text-purple">
+                    {{ 'DataPermisson' | localize }}
+                </span>
+            </h3>
+            <div class="card-toolbar">
+                <button *ngIf="'Pages.Settings.OrganizationUnits.ManageOrganizationTree' | permission" type="button" class="btn btn-primary w-120px"
+                    [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')" (click)="saveTreeRole()">
+                    <span>{{ 'Save' | localize }}</span>
+                </button>
+            </div>
+        </div>
+        <div class="card-body pt-0">
+            <div class="card-toolbar mb-5">
+                <button *ngFor="let role of rolesUnit"
+                    (click)="selectRole(role.id)" [class]="seletectRoleUnit === role.id ? 'btn btn-violet font-weight-bold mr-1' : 'btn btn-noactive font-weight-bold mr-1'">
+                    {{ role.name | localize }}
+                </button>
+            </div>
+            <p-tree
+                [value]="treeDataPermissions"
+                [(selection)]="selectedPermissions"
+                selectionMode="checkbox"
+                scrollHeight="500px"
+                class="custom-tree"
+            ></p-tree>
+        </div>
+        
+    </div>
+</ng-container>
+
+
+
+<createOrEditOrganizationUnitModal #createOrEditOrganizationUnitModal (unitCreated)="unitCreated($event)"
+    (unitUpdated)="unitUpdated($event)"></createOrEditOrganizationUnitModal>
+<entityTypeHistoryModal #entityTypeHistoryModal></entityTypeHistoryModal>

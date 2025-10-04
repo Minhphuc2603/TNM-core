@@ -1,0 +1,111 @@
+<div class="modal-header">
+    <h4 class="modal-title">
+        Chi tiết sản phẩm
+    </h4>
+    <button type="button" class="close" (click)="close()">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+
+<div class="modal-body">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label><strong>Tên sản phẩm:</strong></label>
+                <p>{{ product.product?.name }}</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label><strong>Mã sản phẩm:</strong></label>
+                <p>{{ product.product?.code }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label><strong>Giá:</strong></label>
+                <p class="kt-font-bold kt-font-primary">
+                    {{ product.product?.price | number:'1.0-0' }} VND
+                </p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label><strong>Tồn kho:</strong></label>
+                <p>
+                    <span class="kt-badge kt-badge--inline kt-badge--pill" 
+                          [ngClass]="{'kt-badge--warning': product.product?.stock < 10, 'kt-badge--success': product.product?.stock >= 10}">
+                        {{ product.product?.stock }}
+                    </span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label><strong>Danh mục:</strong></label>
+                <p>{{ product.categoryName }}</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label><strong>Đơn vị:</strong></label>
+                <p>{{ product.product?.unit || '-' }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" *ngIf="product.product?.costPrice">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label><strong>Giá nhập:</strong></label>
+                <p class="kt-font-bold kt-font-success">
+                    {{ product.product.costPrice | currency:'VND':'symbol':'1.0-0':'vi' }}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label><strong>Trạng thái:</strong></label>
+                <p>
+                    <span class="kt-badge kt-badge--inline kt-badge--pill" 
+                          [ngClass]="{'kt-badge--success': product.product?.status === 1, 'kt-badge--danger': product.product?.status === 0}">
+                        {{ product.product?.status === 1 ? 'Hoạt động' : 'Không hoạt động' }}
+                    </span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" *ngIf="product.product?.description">
+        <div class="col-md-12">
+            <div class="form-group">
+                <label><strong>Mô tả:</strong></label>
+                <p>{{ product.product.description }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- <div class="row" *ngIf="product.product?.creationTime">
+        <div class="col-md-12">
+            <div class="form-group">
+                <label><strong>Ngày tạo:</strong></label>
+                <p>{{ product.product?.creationTime | date:'dd/MM/yyyy HH:mm' }}</p>
+            </div>
+        </div>
+    </div> -->
+</div>
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="close()">
+        Đóng
+    </button>
+</div>

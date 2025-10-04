@@ -1,0 +1,188 @@
+﻿<div [@routerTransition]>
+    <div class="content d-flex flex-column flex-column-fluid">
+        <sub-header
+            [title]="('CompanyInformations' | localize) + ' ' + ('Details' | localize)"
+            [breadcrumbs]="breadcrumbs"
+        ></sub-header>
+
+        <div [class]="containerClass">
+            <div class="card card-custom gutter-b">
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="CompanyInformation_Name">{{ l('Name') }} *</label>
+                        <input
+                            type="text"
+                            #CompanyInformation_Name="ngModel"
+                            id="CompanyInformation_Name"
+                            class="form-control"
+                            [(ngModel)]="companyInformation.name"
+                            name="Name"
+                            minlength="0"
+                            maxlength="255"
+                            required
+                        />
+                        <validation-messages [formCtrl]="CompanyInformation_Name"></validation-messages>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="CompanyInformation_LogoUrl">{{ l('LogoUrl') }}</label>
+                        <input
+                            type="text"
+                            #CompanyInformation_LogoUrl="ngModel"
+                            id="CompanyInformation_LogoUrl"
+                            class="form-control"
+                            [(ngModel)]="companyInformation.logoUrl"
+                            name="LogoUrl"
+                            minlength="0"
+                            maxlength="500"
+                        />
+                        <validation-messages [formCtrl]="CompanyInformation_LogoUrl"></validation-messages>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="CompanyInformation_RegisteredAddress">{{ l('RegisteredAddress') }}</label>
+                        <input
+                            type="text"
+                            #CompanyInformation_RegisteredAddress="ngModel"
+                            id="CompanyInformation_RegisteredAddress"
+                            class="form-control"
+                            [(ngModel)]="companyInformation.registeredAddress"
+                            name="RegisteredAddress"
+                            minlength="0"
+                            maxlength="500"
+                        />
+                        <validation-messages [formCtrl]="CompanyInformation_RegisteredAddress"></validation-messages>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="CompanyInformation_Address">{{ l('Address') }}</label>
+                        <input
+                            type="text"
+                            #CompanyInformation_Address="ngModel"
+                            id="CompanyInformation_Address"
+                            class="form-control"
+                            [(ngModel)]="companyInformation.address"
+                            name="Address"
+                            minlength="0"
+                            maxlength="500"
+                        />
+                        <validation-messages [formCtrl]="CompanyInformation_Address"></validation-messages>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="CompanyInformation_Phone">{{ l('Phone') }}</label>
+                        <input
+                            type="text"
+                            #CompanyInformation_Phone="ngModel"
+                            id="CompanyInformation_Phone"
+                            class="form-control"
+                            [(ngModel)]="companyInformation.phone"
+                            name="Phone"
+                            minlength="0"
+                            maxlength="255"
+                        />
+                        <validation-messages [formCtrl]="CompanyInformation_Phone"></validation-messages>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="CompanyInformation_Email">{{ l('Email') }}</label>
+                        <input
+                            type="text"
+                            #CompanyInformation_Email="ngModel"
+                            id="CompanyInformation_Email"
+                            class="form-control"
+                            [(ngModel)]="companyInformation.email"
+                            name="Email"
+                            minlength="0"
+                            maxlength="255"
+                        />
+                        <validation-messages [formCtrl]="CompanyInformation_Email"></validation-messages>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="CompanyInformation_TaxCode">{{ l('TaxCode') }}</label>
+                        <input
+                            type="text"
+                            #CompanyInformation_TaxCode="ngModel"
+                            id="CompanyInformation_TaxCode"
+                            class="form-control"
+                            [(ngModel)]="companyInformation.taxCode"
+                            name="TaxCode"
+                            minlength="0"
+                            maxlength="255"
+                        />
+                        <validation-messages [formCtrl]="CompanyInformation_TaxCode"></validation-messages>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="CompanyInformation_LegalRepresentative">{{ l('LegalRepresentative') }}</label>
+                        <input
+                            type="text"
+                            #CompanyInformation_LegalRepresentative="ngModel"
+                            id="CompanyInformation_LegalRepresentative"
+                            class="form-control"
+                            [(ngModel)]="companyInformation.legalRepresentative"
+                            name="LegalRepresentative"
+                            minlength="0"
+                            maxlength="255"
+                        />
+                        <validation-messages [formCtrl]="CompanyInformation_LegalRepresentative"></validation-messages>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="CompanyInformation_PositionName">{{ l('PositionName') }}</label>
+                        <input
+                            type="text"
+                            #CompanyInformation_PositionName="ngModel"
+                            id="CompanyInformation_PositionName"
+                            class="form-control"
+                            [(ngModel)]="companyInformation.positionName"
+                            name="PositionName"
+                            minlength="0"
+                            maxlength="255"
+                        />
+                        <validation-messages [formCtrl]="CompanyInformation_PositionName"></validation-messages>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="CompanyInformation_Website">{{ l('Website') }}</label>
+                        <input
+                            type="text"
+                            #CompanyInformation_Website="ngModel"
+                            id="CompanyInformation_Website"
+                            class="form-control"
+                            [(ngModel)]="companyInformation.website"
+                            name="Website"
+                            minlength="0"
+                            maxlength="500"
+                        />
+                        <validation-messages [formCtrl]="CompanyInformation_Website"></validation-messages>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="col-lg-12">
+                        <button
+                            (click)="save()"
+                            class="btn btn-primary blue float-right"
+                            [buttonBusy]="saving"
+                            [busyText]="l('SavingWithThreeDot')"
+                        >
+                            <i class="fa fa-save"></i>
+                            <span>{{ l('Save') }}</span>
+                        </button>
+                        <button
+                            *ngIf="!this.companyInformation.id"
+                            (click)="saveAndNew()"
+                            class="btn btn-primary blue float-right"
+                            [buttonBusy]="saving"
+                            [busyText]="l('SavingWithThreeDot')"
+                        >
+                            <i class="fa fa-save"></i>
+                            <span>{{ l('SaveAndNew') }}</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

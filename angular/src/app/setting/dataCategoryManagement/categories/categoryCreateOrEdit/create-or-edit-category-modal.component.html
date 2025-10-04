@@ -1,0 +1,129 @@
+﻿<div
+    bsModal
+    #createOrEditModal="bs-modal"
+    class="modal fade"
+    tabindex="-1"
+    role="dialog"
+    aria-labelledby="createOrEditModal"
+    aria-hidden="true"
+    [config]="{ backdrop: 'static' }"
+>
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #categoryForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span *ngIf="category.id">{{ l('EditCategory') }}</span>
+                        <span *ngIf="!category.id">{{ l('CreateNewCategory') }}</span>
+                    </h4>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        (click)="close()"
+                        aria-label="Close"
+                        [disabled]="saving"
+                    ></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row d-flex align-items-center my-5">
+                        <div class="col-md-2">
+                            <label class="form-label" for="CategoryGroupName">{{ l('CategoryGroup') }}</label>
+                        </div>
+                        <div class="col-md-10">
+                            <p-dropdown 
+                            [options]="allCategoryGroups" 
+                            [optionValue]="'id'"
+                            [(ngModel)]="category.categoryGroupId" 
+                            optionLabel="displayName"
+                            name="first"
+                            [autoDisplayFirst]="true"
+                            [style]="{'width': '100%'}"
+                            [disabled]="true"
+                            ></p-dropdown>
+                        </div>
+                    </div>
+
+                    <div class="row d-flex align-items-center my-5">
+                        <div class="col-md-2">
+                            <label class="form-label" for="Category_Code">{{ l('Code') }} <span class="red-star">*</span></label>
+                        </div>
+                        <div class="col-md-10">
+                            <input
+                            type="text"
+                            #Category_Code="ngModel"
+                            id="Category_Code"
+                            class="form-control"
+                            [(ngModel)]="category.code"
+                            name="Code"
+                            minlength="0"
+                            maxlength="255"
+                            required
+                            />
+                            <validation-messages [formCtrl]="Category_Code"></validation-messages>
+                        </div>
+                    </div>
+
+                    <div class="row d-flex align-items-center my-5">
+                        <div class="col-md-2">
+                            <label class="form-label" for="Category_Name">{{ l('Name') }} <span class="red-star">*</span></label>
+                        </div>
+                        <div class="col-md-10">
+                            <input
+                            type="text"
+                            #Category_Name="ngModel"
+                            id="Category_Name"
+                            class="form-control"
+                            [(ngModel)]="category.name"
+                            name="Name"
+                            minlength="0"
+                            maxlength="255"
+                            required
+                            />
+                            <validation-messages [formCtrl]="Category_Name"></validation-messages>
+                        </div>
+                    </div>
+
+                    <div class="row d-flex align-items-center my-5">
+                        <div class="col-md-2">
+                            <label class="form-label" for="Category_Order">{{ l('Order') }}</label>
+                        </div>
+                        <div class="col-md-10">
+                            <input
+                            type="number"
+                            #Category_Order="ngModel"
+                            id="Category_Order"
+                            class="form-control"
+                            [(ngModel)]="category.order"
+                            name="Order"
+                            />
+                            <validation-messages [formCtrl]="Category_Order"></validation-messages>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="modal-footer">
+                    <button 
+                        [disabled]="saving" 
+                        type="button" 
+                        class="btn btn-default" 
+                        (click)="close()"
+                    >
+                        {{ l('Cancel') }}
+                    </button>
+                    <button
+                        type="submit"
+                        class="btn btn-primary blue"
+                        [disabled]="!categoryForm.form.valid"
+                        [buttonBusy]="saving"
+                        [busyText]="l('SavingWithThreeDot')"
+                    >
+                        <i class="fa fa-save"></i>
+                        <span>{{ l('Save') }}</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

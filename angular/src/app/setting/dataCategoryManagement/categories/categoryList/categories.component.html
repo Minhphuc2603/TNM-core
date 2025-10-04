@@ -1,0 +1,115 @@
+﻿<div class="row">
+    <div class="left-content col-md-3 bg-white h-700px p-5 rounded">
+        <p-dropdown [options]="listSubsystem" [(ngModel)]="selectSubsystem" optionLabel="nameTranslate" [autoDisplayFirst]="false"
+            [style]="{'width':'100%', 'margin-bottom': '10px'}" (onChange)="changeSubsystem()"></p-dropdown>
+        <strong>{{ l('GroupedData')}}</strong>
+        <p-listbox [options]="listCategoryGroup" [(ngModel)]="selectedCategory" optionLabel="name"
+            [style]="{'width':'100%'}" [listStyle]="{'height':'585px'}" (onChange)="getCategories()"></p-listbox>
+    </div>
+
+    <div class="main-content col-md-9">
+        <div class="row mx-3 p-5 bg-white rounded">
+            <div class="col-md-12">
+                <strong>{{ l('DataCategory')}}</strong>
+                <button class="btn btn-primary float-end" *ngIf="selectedCategory && isGranted('Pages.Settings.CategoryGroups.Create')" (click)="createOrEditCategoryModal.show(null, selectedCategory.id)">{{ l('AddNew')}}</button>
+            </div>
+
+            <div class="col-md-12 mt-5">
+                <div class="col primeng-datatable-container col-12 mt-5" [busyIf]="primengTableHelper.isLoading">
+                    <p-table #dataTable 
+                        [columns]="cols" 
+                        [value]="primengTableHelper.records" 
+                        rows="{{ primengTableHelper.defaultRecordsCountPerPage }}"
+                        [paginator]="false" 
+                        [resizableColumns]="primengTableHelper.resizableColumns"
+                        [(selection)]="listDanhMucSelected" 
+                        class="custom-table">
+
+                        <ng-template pTemplate="header" let-columns>
+                            <tr>
+                                <th [ngStyle]="{'text-align': 'center', 'width': '10rem'}">
+                                    <span>{{ l('Operation')}}</span>
+                                </th>
+                                <th *ngFor="let col of columns" pResizableColumn [ngSwitch]="col.field"
+                                    [ngStyle]="{'text-align': col.textAlign, 'width': col.colWith}">
+                                    <span *ngSwitchCase="'name'" pSortableColumn="name">
+                                        {{col.header}}
+                                        <p-sortIcon field="name"></p-sortIcon>
+                                    </span>
+                                    <span *ngSwitchCase="'code'" pSortableColumn="code">
+                                        {{col.header}}
+                                        <p-sortIcon field="code"></p-sortIcon>
+                                    </span>
+                                    <span *ngSwitchCase="'order'" pSortableColumn="order">
+                                        {{col.header}}
+                                        <p-sortIcon field="order"></p-sortIcon>
+                                    </span>
+                                    <span *ngSwitchDefault>{{col.header}}</span>
+                                </th>
+                            </tr>
+                        </ng-template>
+
+                        <ng-template pTemplate="body" let-record="$implicit" let-columns="columns"
+                            let-rowIndex="rowIndex">
+                            <tr>
+                                <td style="width: 30px; text-align: center">
+                                    <p-tableCheckbox [value]="record" (click)="changeCategoryStatus(record)" [ngClass]="isGranted('Pages.Settings.CategoryGroups.Edit') ? '' : 'disabled-advance'"></p-tableCheckbox>
+                                </td>
+                                <td *ngFor="let col of columns" [ngSwitch]="col.field"
+                                    [ngStyle]="{'text-align': col.textAlign, 'width': col.colWith}">
+                                    <span class="p-column-title">{{col.header}}</span>
+                                    <span *ngSwitchCase="'type'">
+                                        <p-radioButton name="groupname" [ngClass]="isGranted('Pages.Settings.CategoryGroups.Edit') ? '' : 'disabled-advance'" value=1 [(ngModel)]="record.type" (onClick)="changeCategoryType(record)"></p-radioButton>
+                                    </span>
+                                    <span *ngSwitchCase="'thaoTac'" class="list-button">
+                                        <p-button 
+                                            class="edit-button mr-2" *ngIf="isGranted('Pages.Settings.CategoryGroups.Edit') && record.allowEdit"
+                                            (click)="createOrEditCategoryModal.show(record.id)" 
+                                            >
+                                            <i class="far fa-edit fa-lg"></i>
+                                        </p-button>
+                                        <p-button 
+                                            class="edit-button mr-2 disabled-advance" 
+                                            *ngIf="!isGranted('Pages.Settings.CategoryGroups.Edit') || !record.allowEdit"
+                                            >
+                                            <i class="far fa-edit fa-lg"></i>
+                                        </p-button>
+
+                                        <p-button 
+                                            class="delete-button mr-2" 
+                                            *ngIf="isGranted('Pages.Settings.CategoryGroups.Delete') && record.allowDelete"
+                                            (click)="deleteCategory(record)">
+                                            <i class="far fa-trash-alt fa-lg"></i>
+                                        </p-button>
+                                        <p-button 
+                                            class="delete-button mr-2 disabled-advance" 
+                                            *ngIf="!isGranted('Pages.Settings.CategoryGroups.Delete') || !record.allowDelete"
+                                            >
+                                            <i class="far fa-trash-alt fa-lg"></i>
+                                        </p-button>
+                                    </span>
+                                    <span *ngSwitchDefault>{{record[col.field]}}</span>
+                                </td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+
+
+                    <div class="primeng-no-data" *ngIf="primengTableHelper.totalRecordsCount == 0">
+                        {{ l('NoData') }}
+                    </div>
+                    <div class="primeng-paging-container">
+                        <p-paginator [rows]="primengTableHelper.defaultRecordsCountPerPage" #paginator
+                            (onPageChange)="getCategories($event)" [totalRecords]="primengTableHelper.totalRecordsCount"
+                            [rowsPerPageOptions]="primengTableHelper.predefinedRecordsCountPerPage"
+                            [showCurrentPageReport]="true" [currentPageReportTemplate]="
+                                        'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount
+                                    "></p-paginator>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<createOrEditCategoryModal #createOrEditCategoryModal (modalSave)="getCategories()"></createOrEditCategoryModal>
+<viewCategoryModal #viewCategoryModal></viewCategoryModal>

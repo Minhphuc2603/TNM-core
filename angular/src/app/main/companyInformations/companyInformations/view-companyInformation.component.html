@@ -1,0 +1,57 @@
+﻿<div [@routerTransition]>
+    <div class="content d-flex flex-column flex-column-fluid">
+        <sub-header
+            [title]="('CompanyInformations' | localize) + ' ' + ('Details' | localize)"
+            [breadcrumbs]="breadcrumbs"
+        ></sub-header>
+
+        <div [class]="containerClass">
+            <div class="card card-custom gutter-b">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-6 mb-3">
+                            <h6>{{ l('Name') }} :</h6>
+                            {{ item.companyInformation.name }}
+                        </div>
+                        <div class="col-6 mb-3">
+                            <h6>{{ l('LogoUrl') }} :</h6>
+                            {{ item.companyInformation.logoUrl }}
+                        </div>
+                        <div class="col-6 mb-3">
+                            <h6>{{ l('RegisteredAddress') }} :</h6>
+                            {{ item.companyInformation.registeredAddress }}
+                        </div>
+                        <div class="col-6 mb-3">
+                            <h6>{{ l('Address') }} :</h6>
+                            {{ item.companyInformation.address }}
+                        </div>
+                        <div class="col-6 mb-3">
+                            <h6>{{ l('Phone') }} :</h6>
+                            {{ item.companyInformation.phone }}
+                        </div>
+                        <div class="col-6 mb-3">
+                            <h6>{{ l('Email') }} :</h6>
+                            {{ item.companyInformation.email }}
+                        </div>
+                        <div class="col-6 mb-3">
+                            <h6>{{ l('TaxCode') }} :</h6>
+                            {{ item.companyInformation.taxCode }}
+                        </div>
+                        <div class="col-6 mb-3">
+                            <h6>{{ l('LegalRepresentative') }} :</h6>
+                            {{ item.companyInformation.legalRepresentative }}
+                        </div>
+                        <div class="col-6 mb-3">
+                            <h6>{{ l('PositionName') }} :</h6>
+                            {{ item.companyInformation.positionName }}
+                        </div>
+                        <div class="col-6 mb-3">
+                            <h6>{{ l('Website') }} :</h6>
+                            {{ item.companyInformation.website }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
